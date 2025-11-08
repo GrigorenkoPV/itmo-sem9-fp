@@ -1,7 +1,5 @@
 module Part5.Tasks where
 
-import Util(notImplementedYet)
-
 -- Реализуйте левую свёртку
 myFoldl :: (b -> a -> b) -> b -> [a] -> b
 myFoldl _ init [] = init
@@ -24,11 +22,11 @@ myConcat :: [[a]] -> [a]
 myConcat = myFoldr (++) []
 
 myReverse :: [a] -> [a]
-myReverse = notImplementedYet
+myReverse = myFoldl (flip (:)) []
 
 myFilter :: (a -> Bool) -> [a] -> [a]
-myFilter p = notImplementedYet
+myFilter p = fst . myPartition p
 
 myPartition :: (a -> Bool) -> [a] -> ([a], [a])
-myPartition p = notImplementedYet
+myPartition p = myFoldr (\a (l, r) -> if p a then (a:l, r) else (l, a:r)) ([], [])
 

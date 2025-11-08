@@ -8,11 +8,12 @@ mySin = notImplementedYet
 
 -- косинус числа (формула Тейлора)
 myCos :: Double -> Double
-myCos = notImplementedYet
+myCos = mySin . (pi / 2 -)
 
 -- наибольший общий делитель двух чисел
 myGCD :: Integer -> Integer -> Integer
-myGCD = notImplementedYet
+myGCD a 0 = abs a
+myGCD a b = myGCD b (a `mod` b)
 
 -- является ли дата корректной с учётом количества дней в месяце и
 -- вискокосных годов?
@@ -42,7 +43,9 @@ myPow a n = (a `myPow` (n `div` 2)) `myPow` 2 * a `myPow` (n `mod` 2)
 
 -- является ли данное число простым?
 isPrime :: Integer -> Bool
-isPrime = notImplementedYet
+isPrime n
+    | n < 2     = False
+    | otherwise = notElem 0 $ (n `mod`) <$> [2 .. floor $ sqrt $ fromIntegral n]
 
 type Point2D = (Double, Double)
 
@@ -50,7 +53,12 @@ type Point2D = (Double, Double)
 -- многоугольник задан списком координат
 shapeArea :: [Point2D] -> Double
 --shapeArea points = notImplementedYet
-shapeArea = notImplementedYet
+shapeArea [] = undefined
+shapeArea [_] = undefined
+shapeArea [_,_] = undefined
+shapeArea (p1:p2:t) = (/2) $ abs $ sum $ zipWith3 term (p1:p2:t) ((p2:t) ++ [p1]) (t ++ [p1, p2])
+    where
+        term (_, yPrev) (x, _) (_, yNext) = x * (yNext - yPrev)
 
 -- треугольник задан длиной трёх своих сторон.
 -- функция должна вернуть
