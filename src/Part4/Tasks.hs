@@ -16,17 +16,30 @@ rlistToList lst =
 
 -- Реализуйте обратное преобразование
 listToRlist :: [a] -> ReverseList a
-listToRlist = notImplementedYet
+listToRlist l = reversed (reverse l)
+    where
+        reversed []      = REmpty
+        reversed (h : t) = reversed t :< h
 
 -- Реализуйте все представленные ниже классы (см. тесты)
-instance Show (ReverseList a) where
-    showsPrec = notImplementedYet
-    show = notImplementedYet
-instance Eq (ReverseList a) where
-    (==) = notImplementedYet
-    (/=) = notImplementedYet
+instance Show a => Show (ReverseList a) where
+    showsPrec p = showsPrec p . rlistToList
+instance Eq a => Eq (ReverseList a) where
+    REmpty == REmpty = True
+    (t1 :< h1) == (t2 :< h2) = (h1 == h2) && (t1 == t2)
+    _ == _ = False
+    a /= b = not (a == b)
 instance Semigroup (ReverseList a) where
+  a <> REmpty = a
+  a <> (t :< h) = (a <> t) :< h
 instance Monoid (ReverseList a) where
+  mempty = REmpty
 instance Functor ReverseList where
+  fmap _ REmpty = REmpty
+  fmap f (t :< h) = fmap f t :< f h
 instance Applicative ReverseList where
+  pure = (REmpty :<)
+  (<*>) = notImplementedYet
 instance Monad ReverseList where
+  (>>=) = notImplementedYet
+

@@ -17,12 +17,28 @@ myGCD = notImplementedYet
 -- является ли дата корректной с учётом количества дней в месяце и
 -- вискокосных годов?
 isDateCorrect :: Integer -> Integer -> Integer -> Bool
-isDateCorrect = notImplementedYet
+isDateCorrect 29 2 y = y `mod` 400 == 0 || y `mod` 4 == 0 && y `mod` 100 /= 0
+isDateCorrect d 1 _ = 1 <= d && d <= 31
+isDateCorrect d 2 _ = 1 <= d && d <= 28
+isDateCorrect d 3 _ = 1 <= d && d <= 31
+isDateCorrect d 4 _ = 1 <= d && d <= 30
+isDateCorrect d 5 _ = 1 <= d && d <= 31
+isDateCorrect d 6 _ = 1 <= d && d <= 30
+isDateCorrect d 7 _ = 1 <= d && d <= 31
+isDateCorrect d 8 _ = 1 <= d && d <= 31
+isDateCorrect d 9 _ = 1 <= d && d <= 30
+isDateCorrect d 10 _ = 1 <= d && d <= 31
+isDateCorrect d 11 _ = 1 <= d && d <= 30
+isDateCorrect d 12 _ = 1 <= d && d <= 31
+isDateCorrect _ _ _ = False
 
 -- возведение числа в степень, duh
 -- готовые функции и плавающую арифметику использовать нельзя
 myPow :: Integer -> Integer -> Integer
-myPow = notImplementedYet
+myPow _ 0 = 1
+myPow a 1 = a
+myPow a 2 = a * a
+myPow a n = (a `myPow` (n `div` 2)) `myPow` 2 * a `myPow` (n `mod` 2)
 
 -- является ли данное число простым?
 isPrime :: Integer -> Bool
