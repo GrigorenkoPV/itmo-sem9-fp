@@ -7,6 +7,7 @@ import Test.Tasty.QuickCheck
 import Control.Monad (unless)
 import GHC.Stack (HasCallStack)
 import Util(assertFalse)
+import Data.List (sort)
 
 nearlyEqual x y = abs (x - y) <= 0.0001
 nearlyEqual' x y =
@@ -97,6 +98,10 @@ prop_shapeArea (x, y) w h =
         case3 = shapeArea [(x', y'), (x'', y''), (x'', y')] `nearlyEqual'` abs h' * abs w' / 2
     in
         w /= 0 && h /= 0 ==> case1 .&&. case2 .&&. case3
+
+prop_sortThree a b c =
+    let (x1, x2, x3) = sortThree a b c :: (Int, Int, Int)
+     in [x1, x2, x3] === sort [a, b, c]
 
 unit_triangleKind =
     do

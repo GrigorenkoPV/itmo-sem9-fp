@@ -60,6 +60,17 @@ shapeArea (p1:p2:t) = (/2) $ abs $ sum $ zipWith3 term (p1:p2:t) ((p2:t) ++ [p1]
     where
         term (_, yPrev) (x, _) (_, yNext) = x * (yNext - yPrev)
 
+sortTwo :: Ord a => a -> a -> (a, a)
+sortTwo a b = (a `min` b, a `max` b)
+
+sortThree :: Ord a => a -> a -> a -> (a, a, a)
+sortThree a b c =
+    let
+        (x1, x2) = sortTwo a b
+        (x1', x3) = sortTwo x1 c
+        (x2', x3') = sortTwo x2 x3
+    in (x1', x2', x3')
+
 -- треугольник задан длиной трёх своих сторон.
 -- функция должна вернуть
 --  0, если он тупоугольный
@@ -67,4 +78,9 @@ shapeArea (p1:p2:t) = (/2) $ abs $ sum $ zipWith3 term (p1:p2:t) ((p2:t) ++ [p1]
 --  2, если он прямоугольный
 --  -1, если это не треугольник
 triangleKind :: Double -> Double -> Double -> Integer
-triangleKind a b c = notImplementedYet
+triangleKind a b c =
+    let (x, y, z) = sortThree a b c in
+        case (x*x + y*y) `compare` (z*z) of
+            EQ -> 2
+            GT -> 1
+            LT -> if x + y > z then 0 else (-1)
