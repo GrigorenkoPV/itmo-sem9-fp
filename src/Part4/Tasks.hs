@@ -1,7 +1,5 @@
 module Part4.Tasks where
 
-import Util(notImplementedYet)
-
 -- Перевёрнутый связный список -- хранит ссылку не на последующию, а на предыдущую ячейку
 data ReverseList a = REmpty | (ReverseList a) :< a
 infixl 5 :<
@@ -39,7 +37,10 @@ instance Functor ReverseList where
   fmap f (t :< h) = fmap f t :< f h
 instance Applicative ReverseList where
   pure = (REmpty :<)
-  (<*>) = notImplementedYet
+  REmpty <*> _ = REmpty
+  _ <*> REmpty = REmpty -- optimization
+  (fs :< f) <*> a = (fs <*> a) <> fmap f a
 instance Monad ReverseList where
-  (>>=) = notImplementedYet
+  REmpty >>= _ = REmpty
+  (t :< h) >>= f = (t >>= f) <> f h
 
