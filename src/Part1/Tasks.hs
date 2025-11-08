@@ -1,14 +1,33 @@
 module Part1.Tasks where
 
-import Util(notImplementedYet)
+fact :: Int -> Double
+fact i = product $ fromIntegral <$> [1..i]
+
+fastPow :: Double -> Int -> Double
+fastPow _ 0 = 1
+fastPow x 1 = x
+fastPow x 2 = x * x
+fastPow x n = (x `fastPow` (n `div` 2)) `fastPow` 2 * (if odd n then x else 1)
+
+nTerms = 300 :: Int -- of by one
 
 -- синус числа (формула Тейлора)
 mySin :: Double -> Double
-mySin = notImplementedYet
+mySin x =
+    let
+        term :: Int -> Double
+        term i = (if odd i then negate else id) $ fastPow x (i * 2 + 1) / fact (i * 2 + 1)
+    in
+     sum $ term <$> [0..nTerms]
 
 -- косинус числа (формула Тейлора)
 myCos :: Double -> Double
-myCos = mySin . (pi / 2 -)
+myCos x =
+    let
+        term :: Int -> Double
+        term i = (if odd i then negate else id) $ fastPow x (i * 2) / fact (i * 2)
+    in
+     sum $ term <$> [0..nTerms]
 
 -- наибольший общий делитель двух чисел
 myGCD :: Integer -> Integer -> Integer
@@ -52,7 +71,6 @@ type Point2D = (Double, Double)
 -- рассчитайте площадь многоугольника по формуле Гаусса
 -- многоугольник задан списком координат
 shapeArea :: [Point2D] -> Double
---shapeArea points = notImplementedYet
 shapeArea [] = undefined
 shapeArea [_] = undefined
 shapeArea [_,_] = undefined
