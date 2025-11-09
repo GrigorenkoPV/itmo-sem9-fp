@@ -1,33 +1,24 @@
+{-# LANGUAGE TupleSections #-}
 module Part1.Tasks where
 
-fact :: Int -> Double
-fact i = product $ fromIntegral <$> [1..i]
+import Data.Fixed (mod')
 
-fastPow :: Double -> Int -> Double
-fastPow _ 0 = 1
-fastPow x 1 = x
-fastPow x 2 = x * x
-fastPow x n = (x `fastPow` (n `div` 2)) `fastPow` 2 * (if odd n then x else 1)
+nTerms :: Int
+nTerms = 16 :: Int
 
-nTerms = 300 :: Int -- of by one
+nextTerm :: Double -> (Int, Double) -> (Int, Double)
+nextTerm x2 (i, t) = (i+2, negate $ t * x2 / fromIntegral (i * (i + 1)))
+
+myTrig :: (Double -> (Int, Double)) -> Double -> Double
+myTrig mkFirst x = let x' = mod' x (2*pi) in sum $ take nTerms $ snd <$> iterate (nextTerm $ x' * x') (mkFirst x')
 
 -- синус числа (формула Тейлора)
 mySin :: Double -> Double
-mySin x =
-    let
-        term :: Int -> Double
-        term i = (if odd i then negate else id) $ fastPow x (i * 2 + 1) / fact (i * 2 + 1)
-    in
-     sum $ term <$> [0..nTerms]
+mySin = myTrig (2,)
 
 -- косинус числа (формула Тейлора)
 myCos :: Double -> Double
-myCos x =
-    let
-        term :: Int -> Double
-        term i = (if odd i then negate else id) $ fastPow x (i * 2) / fact (i * 2)
-    in
-     sum $ term <$> [0..nTerms]
+myCos = myTrig $ const (1, 1)
 
 -- наибольший общий делитель двух чисел
 myGCD :: Integer -> Integer -> Integer
