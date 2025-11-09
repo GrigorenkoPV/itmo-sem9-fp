@@ -33,11 +33,18 @@ instance Matrix Int where
   mxElem i coord = assert (coord == (1,1)) i
   mxDim _ = (1, 1)
 instance Matrix [[Int]] where
-  mkMatrix = notImplementedYet
-  mxElem = notImplementedYet
-  mxDim = notImplementedYet
+  mkMatrix (w, h) f = [[ f (r, c) | c <- [0..(w-1)] ] | r <- [0..(h-1)] ]
+  mxElem m (r, c) = m !! r !! c
+  mxDim m = (length $ head m, length m)
 instance Matrix (SparseMatrix Int) where
-  mkMatrix = notImplementedYet
+  mkMatrix (w, h) f = SparseMatrix w h $ Data.Map.fromList [
+       (coord, elem) |
+              r <- [0..(h-1)],
+              c <- [0..(w-1)],
+              let coord = (r, c),
+              let elem = f coord,
+              elem /= 0
+              ]
   mxElem m c = fromMaybe 0 $ Data.Map.lookup c $ sparseMatrixElements m
   mxDim m = (sparseMatrixWidth m, sparseMatrixHeight m)
 

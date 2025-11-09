@@ -22,3 +22,15 @@ unit_zero = do
     zero 5 5 @?= SparseMatrix 5 5 (Data.Map.fromList ([]::[((Int, Int), Int)]))
     where zz :: Int; zz = 0
 
+unit_dim_elem = do
+    let w = 7
+    let h = 5
+    let dim = (w, h)
+    let f (r, c) = 10 * r + c
+    let m = mkMatrix dim f :: [[Int]]
+    mxDim m @?= dim
+    let coord = (1, 3)
+    mxElem m coord @?= f coord
+    let ms = mkMatrix dim f :: SparseMatrix Int
+    mxDim ms @?= dim
+    mxElem ms coord @?= f coord
