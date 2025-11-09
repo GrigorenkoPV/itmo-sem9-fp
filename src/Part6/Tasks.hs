@@ -3,33 +3,51 @@ module Part6.Tasks where
 
 import Util (notImplementedYet)
 import Data.Map
+import GHC.Base (assert)
+import Data.Maybe (fromMaybe)
+
+type Dim = (Int, Int)
+type Coord = (Int, Int)
 
 -- Разреженное представление матрицы. Все элементы, которых нет в sparseMatrixElements, считаются нулями
 data SparseMatrix a = SparseMatrix {
                                 sparseMatrixWidth :: Int,
                                 sparseMatrixHeight :: Int,
-                                sparseMatrixElements :: Map (Int, Int) a
+                                sparseMatrixElements :: Map Coord a
                          } deriving (Show, Eq)
+
 
 -- Определите класс типов "Матрица" с необходимыми (как вам кажется) операциями,
 -- которые нужны, чтобы реализовать функции, представленные ниже
 class Matrix mx where
+       mkMatrix :: Dim -> (Coord -> Int) -> mx
+       mxElem :: mx -> Coord -> Int
+       mxDim :: mx -> Dim
 
 -- Определите экземпляры данного класса для:
 --  * числа (считается матрицей 1x1)
 --  * списка списков чисел
 --  * типа SparseMatrix, представленного выше
 instance Matrix Int where
+  mkMatrix dim f = assert (dim == (1,1)) $ f (0,0)
+  mxElem i coord = assert (coord == (1,1)) i
+  mxDim _ = (1, 1)
 instance Matrix [[Int]] where
+  mkMatrix = notImplementedYet
+  mxElem = notImplementedYet
+  mxDim = notImplementedYet
 instance Matrix (SparseMatrix Int) where
+  mkMatrix = notImplementedYet
+  mxElem m c = fromMaybe 0 $ Data.Map.lookup c $ sparseMatrixElements m
+  mxDim m = (sparseMatrixWidth m, sparseMatrixHeight m)
 
 -- Реализуйте следующие функции
 -- Единичная матрица
 eye :: Matrix m => Int -> m
-eye w = notImplementedYet
+eye w = mkMatrix (w, w) (fromEnum . uncurry (==))
 -- Матрица, заполненная нулями
 zero :: Matrix m => Int -> Int -> m
-zero w h = notImplementedYet
+zero w h = mkMatrix (w, h) (const 0)
 -- Перемножение матриц
 multiplyMatrix :: Matrix m => m -> m -> m
 multiplyMatrix = notImplementedYet
