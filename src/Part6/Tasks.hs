@@ -58,6 +58,22 @@ zero w h = mkMatrix (w, h) (const 0)
 -- Перемножение матриц
 multiplyMatrix :: Matrix m => m -> m -> m
 multiplyMatrix = notImplementedYet
+
+sigma :: Coord -> (Int -> Int)
+sigma (x, y) = if odd x == odd y then id else negate
+
+puncture a b = if b < a then b else b + 1
+
+minor :: Matrix m => m -> Coord -> m
+minor m (r', c') =
+  let (w, h) = mxDim m in
+    mkMatrix (w-1, h-1) $
+    \(r, c) -> mxElem m (puncture r' r, puncture c' c)
+
 -- Определитель матрицы
 determinant :: Matrix m => m -> Int
-determinant = notImplementedYet
+determinant m =
+  let (w, h) = mxDim m in
+    assert (w == h) $
+    if w == 1 then mxElem m (0, 0) else
+    sum [ sigma coord (mxElem m coord * determinant (minor m coord)) | let r = 0, c <- [0..(w-1)], let coord = (r, c) ]

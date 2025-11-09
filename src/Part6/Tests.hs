@@ -34,3 +34,7 @@ unit_dim_elem = do
     let ms = mkMatrix dim f :: SparseMatrix Int
     mxDim ms @?= dim
     mxElem ms coord @?= f coord
+
+unit_det = do
+    let m = [[3, 7, 9], [6,5,1], [8,2,4]] :: [[Int]]
+    determinant m @?= -310
