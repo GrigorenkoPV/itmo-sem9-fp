@@ -28,7 +28,9 @@ unit_dim_elem = do
     let dim = (w, h)
     let f (r, c) = 10 * r + c
     let m = mkMatrix dim f :: [[Int]]
+    length m @?= h
     mxDim m @?= dim
+    m @?= [[f (r, c) | c <- [0..(w-1)] ] | r <- [0..(h-1)] ]
     let coord = (1, 3)
     mxElem m coord @?= f coord
     let ms = mkMatrix dim f :: SparseMatrix Int
@@ -38,3 +40,12 @@ unit_dim_elem = do
 unit_det = do
     let m = [[3, 7, 9], [6,5,1], [8,2,4]] :: [[Int]]
     determinant m @?= -310
+
+unit_mul = do
+    let i = eye 3 :: [[Int]]
+    multiplyMatrix i i @?= i
+    let lhs = [[1, 2, 3], [4, 5, 6]] :: [[Int]]
+    let rhs = [[7, 8, 9, 10], [11, 12, 13, 14], [15, 16, 17, 18]] :: [[Int]]
+    let expected = [[74, 80, 86, 92], [173, 188, 203, 218]] :: [[Int]]
+    multiplyMatrix lhs rhs @?= expected
+

@@ -1,7 +1,6 @@
 {-# LANGUAGE FlexibleInstances #-}
 module Part6.Tasks where
 
-import Util (notImplementedYet)
 import Data.Map
 import GHC.Base (assert)
 import Data.Maybe (fromMaybe)
@@ -57,7 +56,11 @@ zero :: Matrix m => Int -> Int -> m
 zero w h = mkMatrix (w, h) (const 0)
 -- Перемножение матриц
 multiplyMatrix :: Matrix m => m -> m -> m
-multiplyMatrix = notImplementedYet
+multiplyMatrix m1 m2 = let
+    (w1, h1) = mxDim m1
+    (w2, h2) = mxDim m2
+    in assert (w1 == h2) $
+    mkMatrix (w2, h1) $ \(r, c) -> sum [mxElem m1 (r, i) * mxElem m2 (i, c) | i <- [0..(w1-1)]]
 
 sigma :: Coord -> (Int -> Int)
 sigma (x, y) = if odd x == odd y then id else negate
